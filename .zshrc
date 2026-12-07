@@ -21,10 +21,6 @@ zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
 zinit light Aloxaf/fzf-tab
 
-# Add in snippets
-zinit snippet OMZP::sudo
-zinit snippet OMZP::command-not-found
-
 # Load completions
 autoload -Uz compinit && compinit
 
@@ -88,6 +84,14 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
     # MAKE SURE USER IS ALLOWED TO WRITE INTO THIS FOLDER
     mkdir -p /opt/1Password
     ln -s -f /Applications/1Password.app/Contents/MacOS/op-ssh-sign /opt/1Password/op-ssh-sign
+
+    # chruby
+    source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
+    source /opt/homebrew/opt/chruby/share/chruby/auto.sh
+    chruby ruby-3.4.7
+
+    # Handout: enable user-local installation and updates.
+    export PATH="$HOME/.local/bin:$PATH"
 fi
 
 # Vite+ bin (https://viteplus.dev)
@@ -96,12 +100,6 @@ fi
 killPort() {
     sudo kill -9 $(sudo lsof -t -i:$1) 2>/dev/null && echo "Killed process on port $1" || echo "No process found on port $1"
 }
-
-# Redirect npx to pnpm dlx
-npx() {
-  pnpm dlx "$@"
-}
-
 
 cloc() {
     pnpm dlx cloc . --fullpath --exclude-dir=node_modules,.pnpm,.pnpm-store,.npm,.yarn,.git,.cache,.angular,.astro,.turbo,.nx,.next,.nuxt,.svelte-kit,.vite,.parcel-cache,.vercel,.netlify,.serverless,.wrangler,dist,build,out,coverage,storybook-static,tmp,temp,vendor,generated,.output --not-match-f='(^|/)(pnpm-lock\.yaml|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|bun\.lockb?|.*\.min\.(js|css)|.*\.map)$'
