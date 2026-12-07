@@ -1,5 +1,25 @@
 # Dotfiles
 
+## Neovim
+
+Install the Neovim package with GNU Stow. It uses Neovim 0.12 or newer, Git,
+and `fzf` on `PATH`. The first launch installs plugins from `nvim-pack-lock.json`.
+
+```sh
+stow -d ~/dotfiles/stow -t ~ nvim
+```
+
+The config mirrors `.ideavimrc`. Ctrl-N and Ctrl-P cycle file buffers, which
+appear in the tabline. Alt shortcuts depend on the terminal sending Alt as Meta.
+Code navigation and refactoring use the active language server. The config
+looks for `ngserver`, `kotlin-lsp`, and `lua-language-server` on `PATH`.
+For TypeScript it uses `tsc` 7 or newer or `tsgo` when available, with
+`typescript-language-server` as a fallback for older TypeScript versions.
+
+Space `gt` searches for a related test file by name. Space `wm` exchanges splits.
+Space `df` toggles Neovide fullscreen or tmux pane zoom. In other terminals, use
+the terminal's fullscreen shortcut.
+
 ## Skills
 
 `skills-lock.json` in this directory tracks all externally installed skills.
