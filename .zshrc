@@ -62,6 +62,9 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
     # 1Password
     export SSH_AUTH_SOCK=~/.1password/agent.sock
 
+    # User-local binaries (oh-my-posh, claude, codex)
+    export PATH="$HOME/.local/bin:$PATH"
+
     # Chrome Bin
     export CHROME_BIN="/var/lib/flatpak/app/io.github.ungoogled_software.ungoogled_chromium/current/active/export/bin/io.github.ungoogled_software.ungoogled_chromium"
 
@@ -95,7 +98,9 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
 fi
 
 # Vite+ bin (https://viteplus.dev)
-. "$HOME/.vite-plus/env"
+for f in "$HOME/.config/vite-plus/env" "$HOME/.vite-plus/env"; do
+    [ -f "$f" ] && . "$f" && break
+done
 
 killPort() {
     sudo kill -9 $(sudo lsof -t -i:$1) 2>/dev/null && echo "Killed process on port $1" || echo "No process found on port $1"
