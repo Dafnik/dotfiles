@@ -112,5 +112,6 @@ cloc() {
 
 # Shell integrations
 eval "$(fzf --zsh)"
-eval "$(zoxide init --cmd cd zsh)"
+# Keep the plain cd in Claude Code: zoxide can jump to another project when a folder is missing
+[[ -z $CLAUDECODE ]] && eval "$(zoxide init --cmd cd zsh)"
 eval "$(oh-my-posh init zsh --config "$HOME/.config/omp.toml")"
