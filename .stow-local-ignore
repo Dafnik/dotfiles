@@ -1,0 +1,21 @@
+# This file replaces stow's built-in ignore list, so the defaults are repeated here
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# Separate stow packages
+^/stow$
+\.DS_Store

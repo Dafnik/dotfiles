@@ -1,5 +1,18 @@
 # Dotfiles
 
+## Setup
+
+Create the folders that hold other local files first. Otherwise stow links the
+whole folder into this repo, including Codex and Claude credentials.
+
+```sh
+mkdir -p ~/.claude/skills ~/.codex ~/.config
+cd ~/dotfiles && stow .
+```
+
+Claude and Codex share `.agents/AGENTS.md`. `.claude/CLAUDE.md` and
+`.codex/AGENTS.md` link to it.
+
 ## Neovim
 
 Install the Neovim package with GNU Stow. It uses Neovim 0.12 or newer, Git,

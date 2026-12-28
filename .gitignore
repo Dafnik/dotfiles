@@ -3,3 +3,10 @@
 
 # Skills CLI global state. Manage skills through the root skills-lock.json.
 /.agents/.skill-lock.json
+
+# Agent state and credentials, in case stow links these folders as a whole
+/.claude/*
+!/.claude/CLAUDE.md
+!/.claude/skills
+/.codex/*
+!/.codex/AGENTS.md
